@@ -223,3 +223,25 @@ test("stay connection adapters reject invalid input", async ({ request }) => {
   const huge = await request.post("/api/stays/connections", { data: { location: "x".repeat(4200) } });
   expect(huge.status()).toBe(413);
 });
+
+test("revealed homepage content remains visible when printed", async ({ page }) => {
+  await page.goto("/");
+  const card = page.locator(".cards > .card").first();
+  await card.scrollIntoViewIfNeeded();
+  await expect(card).toHaveClass(/ayure-in-view/);
+  await page.emulateMedia({ media: "print" });
+  await expect(card).toBeVisible();
+  await expect(card).toHaveCSS("opacity", "1");
+  await expect(card).toHaveCSS("transform", "none");
+});
+
+test("hover depth remains active after cards are revealed", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop-chromium", "hover depth is verified only in the desktop pointer project");
+  await page.goto("/");
+  const card = page.locator(".cards > .card").first();
+  await card.scrollIntoViewIfNeeded();
+  await expect(card).toHaveClass(/ayure-in-view/);
+  await card.hover();
+  await expect.poll(() => card.evaluate((element) => new DOMMatrixReadOnly(getComputedStyle(element).transform).m42)).toBe(-7);
+  await expect.poll(() => page.locator(".hero-photo").evaluate((element) => getComputedStyle(element, "::before").zIndex)).toBe("1");
+});

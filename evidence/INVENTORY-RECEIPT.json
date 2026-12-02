@@ -1,0 +1,11 @@
+{
+  "application": "Ayure",
+  "repository": "jussray/Ayure",
+  "commitSHA": "4597425c569708e3d67fedf972449a39a6b55183",
+  "criterion": "Ecosystem onboarding inventory: repository inventoried at an exact head with root structure and component presence read from the portfolio audit matrix; staged export set generated from the house skill sources.",
+  "observedAt": "2026-12-02T14:03:25Z",
+  "evidenceHash": "08e13c62889b1cdaf7282e8f7391ae567d293a3c562996ebe7c1b2d59fd6ff08",
+  "evidenceSource": "Portfolio audit lane matrix (matrix.json) \u2014 GitHub connector readbacks at the named head; exact payload preserved in matrix.json",
+  "status": "VERIFIED",
+  "authorizationGranted": false
+}

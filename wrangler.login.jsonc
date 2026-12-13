@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ayure-login-redirect",
+  "main": "workers/ayure-login-redirect.mjs",
+  "compatibility_date": "2026-12-13",
+  "observability": {
+    "enabled": true,
+    "traces": { "enabled": true }
+  },
+  "routes": [
+    { "pattern": "login.ayure.us/*", "zone_name": "ayure.us" }
+  ]
+}

@@ -72,3 +72,31 @@ test('observed JussPay source is not checkout readiness, payment evidence, or au
   assert.equal('charges_enabled' in result, false);
   assertNoMoneyAuthority(result);
 });
+
+test('the version receipt requires a complete HTTP 200 response', async () => {
+  for (const code of [201, 202, 206]) {
+    const outcome = await probeJussPayVersion(async () => jsonResponse({ service: 'JussPay', ok: true, sha: SHA }, code));
+    assert.equal(outcome.sourceStatus, 'unverified');
+    assertNoMoneyAuthority(outcome);
+  }
+});
+
+test('valid-looking version receipts exceeding the version-response budget are not accepted', async () => {
+  const body = { service: 'JussPay', ok: true, sha: SHA, metadata: 'a'.repeat(4096) };
+  const outcome = await probeJussPayVersion(async () => jsonResponse(body));
+  assert.equal(outcome.sourceStatus, 'unverified');
+  assertNoMoneyAuthority(outcome);
+});
+
+test('a valid response split across stream chunks still produces the same source-only receipt', async () => {
+  const encoded = new TextEncoder().encode(JSON.stringify({ service: 'JussPay', ok: true, sha: SHA }));
+  const stream = new ReadableStream({ start(controller) {
+    controller.enqueue(encoded.slice(0, 19));
+    controller.enqueue(encoded.slice(19));
+    controller.close();
+  } });
+  const outcome = await probeJussPayVersion(async () => new Response(stream, { headers: { 'content-type': 'application/json' } }));
+  assert.equal(outcome.sourceStatus, 'version_observed');
+  assert.equal(outcome.releaseSha, SHA);
+  assertNoMoneyAuthority(outcome);
+});

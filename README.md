@@ -106,7 +106,7 @@ GitHub Actions runs typecheck, the production Next.js build, and Playwright on `
 
 ## Current fingerprint
 
-- authoritative repo: `jussray/Ayure-`
+- authoritative repo: `jussray/Ayure`
 - branch: `main`
 - product architecture: `AYURE Backend V10`
 - active Join persistence: Cloudflare D1 via `AYURE_DB`

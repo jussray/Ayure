@@ -38,7 +38,7 @@ Regular `next dev` intentionally has no production D1 binding. The Join API ther
 
 ## Cloudflare runtime
 
-AYURE targets Cloudflare Workers through OpenNext while it remains on Next.js 15.
+AYURE targets Cloudflare Workers through OpenNext with the Next.js 16 runtime pinned in package.json.
 
 ```bash
 npm run cf:preview

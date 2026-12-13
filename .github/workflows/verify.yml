@@ -16,6 +16,8 @@ jobs:
           node-version: 22
       - run: npm install --no-audit --no-fund
       - run: npm run typecheck
+      - name: Verify AYURE login alias Worker safety
+        run: node --test tests/ayure-login-redirect.test.mjs
       # `npm run build` is the OpenNext Worker build (same command Workers Builds runs).
       - run: npm run build
       - name: Worker bundle exists (what `wrangler deploy` needs)

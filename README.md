@@ -2,7 +2,7 @@
 
 ## Current evidence snapshot — 2026-12-20
 
-**Current main:** `17fa0077c15bc631932fb704f298ac47942b8344`.
+**Application-code commit audited:** `17fa0077c15bc631932fb704f298ac47942b8344`. This README status addition is documentation-only.
 
 The exact-main `verify` workflow passed. It proves the tested source/build/browser contracts, not the production D1 canary. The repository itself states that the real Join submission and matching record in `ayure-prod` are still required before the production persistence path is complete. Seed catalog entries remain examples, not real marketplace inventory, customers, ratings, revenue or partnerships. Do not claim a live marketplace or completed Join persistence without that canary evidence.
 

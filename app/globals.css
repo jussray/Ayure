@@ -172,6 +172,13 @@ main { overflow-x: clip; }
   position: absolute; top: 16px; right: 16px; width: 46px; height: 46px; border-radius: 999px; border: 0;
   background: var(--cream-2); display: flex; align-items: center; justify-content: center; color: var(--forest);
 }
+.heart[aria-pressed="true"] { color: var(--cream-2); background: var(--forest); }
+.heart[aria-pressed="true"] svg { fill: currentColor; }
+.heart:focus-visible, .example-shortlist button:focus-visible { outline: 3px solid var(--forest); outline-offset: 4px; }
+.heart:disabled { cursor: not-allowed; opacity: .65; }
+.example-shortlist { margin: 18px var(--gutter) 0; padding: 14px 18px; border: 1px solid currentColor; border-radius: 16px; display: grid; gap: 8px; }
+.example-shortlist button { justify-self: start; }
+.example-shortlist button:disabled { opacity: .6; cursor: not-allowed; }
 .avatar-slot {
   position: absolute; left: 24px; bottom: -26px; width: 64px; height: 64px; border-radius: 999px; background: var(--forest);
   border: 4px solid var(--cream-2); display: flex; align-items: center; justify-content: center; color: var(--sage);

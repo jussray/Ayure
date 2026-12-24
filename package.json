@@ -12,6 +12,7 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test:e2e": "playwright test",
+    "test:shortlist": "node --experimental-strip-types --test test-unit/example-shortlist.test.mjs",
     "cf:build": "npm run build",
     "cf:preview": "npm run build && opennextjs-cloudflare preview",
     "cf:deploy": "npm run build && opennextjs-cloudflare deploy",

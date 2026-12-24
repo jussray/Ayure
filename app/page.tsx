@@ -1,4 +1,5 @@
 import IntentSearch from "../components/IntentSearch";
+import ExampleShortlist from "../components/ExampleShortlist";
 import StayChannels from "../components/StayChannels";
 import { Icon } from "../components/icons";
 
@@ -48,12 +49,13 @@ export default function HomePage() {
         <IntentSearch />
       </section>
 
+      <ExampleShortlist>
       <section className="cards" id="examples" aria-label="A look inside AYURE">
         <article className="card">
           <div className="card-media">
             <img src="/images/villa.jpg" alt="Villa with pergola and infinity pool" />
             <span className="pill"><i className="dot dot-green" />Example · Opportunity</span>
-            <button type="button" className="heart" aria-label="Save this listing"><Icon name="heart" size={20} /></button>
+            <button type="button" className="heart" data-example-shortlist="listing" aria-label="Add example listing to shortlist" aria-pressed="false" disabled><Icon name="heart" size={20} /></button>
           </div>
           <div className="card-body">
             <h3>Modern Villa with Sea Views</h3>
@@ -81,7 +83,7 @@ export default function HomePage() {
           <div className="card-media">
             <img src="/images/pro.jpg" alt="Pergola-shaded daybed on a terrace by the sea" style={{ objectPosition: "center 60%" }} />
             <span className="pill"><i className="dot dot-orange" />Founding profile · open</span>
-            <button type="button" className="heart" aria-label="Save this professional"><Icon name="heart" size={20} /></button>
+            <button type="button" className="heart" data-example-shortlist="profile" aria-label="Add founding profile template to shortlist" aria-pressed="false" disabled><Icon name="heart" size={20} /></button>
             <span className="avatar-slot"><Icon name="person" size={26} stroke={1.6} /></span>
           </div>
           <div className="card-body card-body-pro">
@@ -104,7 +106,7 @@ export default function HomePage() {
             <i className="seam" />
             <span className="seam-handle"><Icon name="compare" size={18} stroke={2} /></span>
             <span className="pill"><Icon name="wand" size={15} stroke={2} />Example transformation</span>
-            <button type="button" className="heart" aria-label="Save this transformation"><Icon name="heart" size={20} /></button>
+            <button type="button" className="heart" data-example-shortlist="transformation" aria-label="Add example transformation to shortlist" aria-pressed="false" disabled><Icon name="heart" size={20} /></button>
             <span className="ba ba-before">Before</span>
             <span className="ba ba-after">After</span>
           </div>
@@ -116,6 +118,7 @@ export default function HomePage() {
           </div>
         </article>
       </section>
+      </ExampleShortlist>
 
       <StayChannels />
 

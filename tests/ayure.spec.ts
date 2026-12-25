@@ -1,5 +1,22 @@
 import { expect, test } from "@playwright/test";
 
+test("welcome links disclose application intake, not account sign-in", async ({ page }) => {
+  await page.goto("/");
+  const header = page.locator(".site-header");
+  await expect(header.getByRole("link", { name: "Sign In", exact: true })).toHaveCount(0);
+  const apply = header.getByRole("link", { name: "Apply", exact: true });
+  await expect(apply).toBeVisible();
+  await expect(apply).toHaveAttribute("href", "/join");
+  await expect(header.getByRole("link", { name: /Join AYURE/ })).toHaveAttribute("href", "/join");
+  const intake = await page.request.get("/join");
+  expect(intake.status()).toBe(200);
+  await apply.click();
+  await expect(page).toHaveURL(/\/join$/);
+  await expect(page.getByRole("heading", { name: "Tell AYURE where you fit." })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Join the founding network" })).toBeDisabled();
+  await expect(page.locator('input[type="password"]')).toHaveCount(0);
+});
+
 test("AYURE intent search explains matches and proof without fake precision", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { name: /Where properties meet opportunity/i })).toBeVisible();
@@ -103,7 +120,7 @@ test("mobile layout has no horizontal overflow", async ({ page }, testInfo) => {
 
 test("reference search surface: chips, structured fields and a bare place name all drive real matches", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("link", { name: "Sign In" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Apply", exact: true })).toBeVisible();
   await expect(page.locator(".hero-photo img")).toBeVisible();
 
   const buy = page.getByRole("button", { name: "Buy a property" });

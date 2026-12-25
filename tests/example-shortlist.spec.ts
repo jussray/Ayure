@@ -33,7 +33,7 @@ test("leaving and returning with browser history clears the page-local shortlist
   const status = page.getByRole("region", { name: "Example shortlist" }).getByRole("status");
   await listing.click();
   await expect(status).toContainText("Selected 1 of 3");
-  await page.getByRole("link", { name: "Sign In", exact: true }).click();
+  await page.getByRole("link", { name: "Apply", exact: true }).click();
   await expect(page).toHaveURL(/\/join/);
   await page.goBack();
   await expect(listing).toBeEnabled();

@@ -30,7 +30,7 @@ export default function HomePage() {
           <a href="#how">About</a>
         </nav>
         <div className="header-actions">
-          <a className="ghost-button" href="/join">Sign In</a>
+          <a className="ghost-button" href="/join">Apply</a>
           <a className="gradient-button" href="/join">Join AYURE <Icon name="arrow" /></a>
         </div>
       </header>

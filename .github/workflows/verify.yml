@@ -17,6 +17,7 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npm run typecheck
       - run: npm run test:shortlist
+      - run: node --experimental-strip-types --test test-unit/join-input.test.mjs
       # `npm run build` is the OpenNext Worker build (same command Workers Builds runs).
       - run: npm run build
       - name: Worker bundle exists (what `wrangler deploy` needs)

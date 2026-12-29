@@ -94,3 +94,6 @@ test("missing backend and failed synthetic storage preserve existing 503/502 con
   assert.equal((await result.json()).code, "storage_error");
   assert.equal(calls.length, 2);
 });
+
+// Run the discovery/privacy regressions through the existing native test lane.
+import './discovery-directory.test.mjs';

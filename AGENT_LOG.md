@@ -1,0 +1,12 @@
+# Agent log
+
+## 2026-12-29 — official source directory and discovery regression
+
+- Base: `1e7bcbcb9c04147dab94508c97bf769c179e0851` (native main at collection). No remote mutation, route changes, secrets, bookings, fees, or provider activation.
+- Root cause: reference site had example-only data and pending external stay channels, but no separately sourced official research directory, robots/sitemap/llms discovery surfaces, or explicit FAQ. The match route persisted the search-derived `ayure_intent` cookie for seven days; repository search found no consumer (database tables sharing the prefix are unrelated).
+- Fix: link only to HUD and Census official source pages and Pennsylvania Tourism Office hotel/stay resource. Original providers own their content. No feed license, affiliation, reservation, price, fee, or availability is represented; no importing, storing or proxying source content. Source URLs checked 2026-12-29; link-out status is not a regulatory or data-use license. Actual listing brokerage, matching, data access and affiliate integrations remain separately gated.
+- Existing example catalog and provider-connection logic unchanged; match response keeps existing application result and fingerprint contract, removes persistent cookie and adds no-store. Add semantic FAQ and truthful WebSite structured metadata, robots/sitemap/llms, using existing palette/type without altering images or unrelated domains.
+- Tests: exact baseline with new three focused assertions 0/3; candidate combined unit suite 13/13 on local Node 24 and pinned Node 22 TypeScript check passed. Browser and OpenNext build verification are separate, recorded in accompanying verification receipt, not presumed successful.
+- Rollback: revert this source-only patch before release, preserving existing provider and example behavior. No data migrations or external side effects. Independent review, exact-head hosted checks and release approval required before production. Legal/license review required before any actual listing ingestion, matching, booking or affiliate commission.
+
+- Follow-up: existing verify workflow remains unchanged. Its already-wired join-input test entry imports the discovery tests, avoiding any new workflow permission or dispatch. Full pinned Node 22 build and combined 13/13 unit suite passed before this wiring adjustment; existing entrypoint re-run verifies the newly included tests. No permission or gate alteration.

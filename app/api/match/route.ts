@@ -63,13 +63,7 @@ export async function POST(request: Request) {
     },
   });
 
-  response.cookies.set("ayure_intent", fingerprint, {
-    httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
-    path: "/",
-    maxAge: 60 * 60 * 24 * 7,
-  });
+  response.headers.set("Cache-Control", "no-store");
   response.headers.set("X-Ayure-Intent-Fingerprint", fingerprint);
 
   return response;

@@ -267,7 +267,7 @@ test("official directory keeps property and hotel discovery separate from invent
   await page.goto("/#resources");
   const directory = page.getByRole("region", { name: "Start with the source." });
   await expect(directory).toBeVisible();
-  await expect(directory.getByText("Hotels & stays")).toBeVisible();
+  await expect(directory.getByText("Hotels & stays", { exact: true })).toBeVisible();
   const links = directory.getByRole("link", { name: "Visit official source" });
   await expect(links).toHaveCount(3);
   for (const link of await links.all()) {

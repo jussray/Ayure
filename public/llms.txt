@@ -1,0 +1,10 @@
+# AYURE
+
+> Property and stay research, educational examples, and founding-network applications. No live inventory, no live availability, no booking or payment through the directory.
+
+## Public pages
+- [Home and resource directory](https://www.ayure.us): Example-only property search, hotel and property research links, proof standard, and founding-network information.
+- [Apply](https://www.ayure.us/join): Application intake for review, not account creation or listing publication.
+
+## Boundaries
+The official directory links are independent sources, not AYURE partnerships, copied listings, authorized data feeds, or guarantees. AYURE does not infer real property suitability, investment outcomes, availability, or booking status from example search results. Do not interpret examples as actual inventory.

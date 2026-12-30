@@ -262,3 +262,33 @@ test("hover depth remains active after cards are revealed", async ({ page }, tes
   await expect.poll(() => card.evaluate((element) => new DOMMatrixReadOnly(getComputedStyle(element).transform).m42)).toBe(-7);
   await expect.poll(() => page.locator(".hero-photo").evaluate((element) => getComputedStyle(element, "::before").zIndex)).toBe("1");
 });
+
+test("official directory keeps property and hotel discovery separate from inventory", async ({ page, request }) => {
+  await page.goto("/#resources");
+  const directory = page.getByRole("region", { name: "Start with the source." });
+  await expect(directory).toBeVisible();
+  await expect(directory.getByText("Hotels & stays", { exact: true })).toBeVisible();
+  const links = directory.getByRole("link", { name: "Visit official source" });
+  await expect(links).toHaveCount(3);
+  for (const link of await links.all()) {
+    await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    await expect(link).toHaveAttribute("referrerpolicy", "no-referrer");
+  }
+  await expect(directory.getByText(/no live inventory, availability, booking, fees or commissions/)).toBeVisible();
+  await directory.getByText("Can I find or book hotels here?", { exact: true }).click();
+  await expect(directory.getByText(/does not check hotel vacancy/)).toBeVisible();
+  const robots = await request.get("/robots.txt");
+  expect(robots.ok()).toBeTruthy();
+  expect(await robots.text()).toContain("https://www.ayure.us/sitemap.xml");
+  const sitemap = await request.get("/sitemap.xml");
+  expect(sitemap.ok()).toBeTruthy();
+  expect(await sitemap.text()).toContain("https://www.ayure.us/join");
+  const llms = await request.get("/llms.txt");
+  expect(llms.ok()).toBeTruthy();
+  expect(await llms.text()).toContain("No live inventory");
+  const match = await request.post("/api/match", { data: { query: "Find property examples" } });
+  expect(match.ok()).toBeTruthy();
+  expect(match.headers()["set-cookie"]).toBeUndefined();
+  expect(match.headers()["cache-control"]).toContain("no-store");
+  expect((await match.json()).meta.catalogMode).toBe("example");
+});

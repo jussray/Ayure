@@ -1,6 +1,7 @@
 import IntentSearch from "../components/IntentSearch";
 import ExampleShortlist from "../components/ExampleShortlist";
 import StayChannels from "../components/StayChannels";
+import DiscoveryDirectory from "../components/DiscoveryDirectory";
 import { Icon } from "../components/icons";
 
 const steps = [
@@ -19,6 +20,11 @@ const proFeatures = [
 export default function HomePage() {
   return (
     <main id="top">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        "@context": "https://schema.org", "@type": "WebSite",
+        name: "AYURE", url: "https://www.ayure.us",
+        description: "Educational property and stay research, example-only search, and founding-network application intake.",
+      }).replace(/</g, "\\u003c") }} />
       <header className="site-header">
         <a className="wordmark" href="#top" aria-label="AYURE home">AYURE</a>
         <nav aria-label="Primary navigation">
@@ -121,6 +127,7 @@ export default function HomePage() {
       </ExampleShortlist>
 
       <StayChannels />
+      <DiscoveryDirectory />
 
       <section className="strip" id="proof">
         <div className="strip-items">
@@ -199,6 +206,7 @@ export default function HomePage() {
         <nav aria-label="Footer">
           <a href="#professionals">Professionals</a>
           <a href="#proof">Proof standard</a>
+          <a href="#resources">Research resources</a>
           <a href="/join">Join</a>
         </nav>
       </footer>

@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   title: "AYURE | Where properties meet opportunity",
   description:
-    "Discover properties, trusted professionals, and short-term rental opportunities in one destination.",
+    "Explore property and hotel research resources, illustrative short-term rental examples, and founding-network applications. No live inventory or bookings.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
